@@ -22,18 +22,18 @@
     } catch (e) {}
   }
 
-  // ==================== 1. HEADER: CATALOG DROPDOWN & SEARCH ====================
+  // ==================== HEADER: CATALOG DROPDOWN & OPEN SEARCH ====================
   function renderHeaderDropdown() {
     const catEl = document.getElementById("headerDropCategories");
     const brEl = document.getElementById("headerDropBrands");
 
-    if (catEl && D.nativeCategories) {
-      catEl.innerHTML = D.nativeCategories
+    if (catEl && D.categories) {
+      catEl.innerHTML = D.categories
         .map(
           (c) => `
-        <a href="${c.href}" class="drop-cat-item" data-close-drop="1" ${c.isPreview ? `data-cat-preview="${c.id}"` : ""}>
-          <span style="font-size:14px;font-weight:500;">${c.name} ${c.isPreview ? '<span style="opacity:0.55;font-size:11px;">(прев\'ю)</span>' : ""}</span>
-          <span class="drop-brand-pill">${c.brand}</span>
+        <a href="${c.href}" class="drop-cat-link" data-close-drop="1" ${c.isPreviewCategory ? `data-cat-preview="${c.id}"` : ""}>
+          <strong style="font-size:15px;display:block;margin-bottom:4px;">${c.name} ${c.isPreviewCategory ? '<span style="opacity:0.6;font-size:11.5px;font-weight:500;">(прев\'ю)</span>' : ""}</strong>
+          <span style="font-size:12.5px;color:rgba(233,237,228,0.72);">${c.seriesLinks.join(" · ")}</span>
         </a>`
         )
         .join("");
@@ -44,55 +44,39 @@
         .map(
           (m) => `
         <li>
-          <a href="${m.featuredHref || "./index.html#manufacturers"}" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.05);font-size:14px;" data-close-drop="1">
+          <a href="${m.featuredHref || "./index.html#manufacturers"}" style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06);font-size:14.5px;" data-close-drop="1">
             <strong>${m.name}</strong>
-            <span style="color:var(--yellow);font-size:12px;">${m.country} →</span>
+            <span style="color:var(--yellow);font-size:12.5px;">${m.country} →</span>
           </a>
         </li>`
         )
         .join("");
     }
 
+    const btn = document.getElementById("catalogMenuBtn");
     const drop = document.getElementById("catalogDropdown");
-    const triggers = document.querySelectorAll("[data-toggle-catalog]");
-    if (drop && triggers.length) {
-      triggers.forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const isOpen = drop.classList.toggle("open");
-          triggers.forEach((t) => t.classList.toggle("active", isOpen));
-        });
+    if (btn && drop) {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = drop.classList.toggle("open");
+        btn.classList.toggle("active", isOpen);
       });
-
       document.addEventListener("click", (e) => {
         if (
-          (!e.target.closest("#catalogDropdown") && !e.target.closest("[data-toggle-catalog]")) ||
+          (!e.target.closest("#catalogDropdown") && !e.target.closest("#catalogMenuBtn")) ||
           e.target.closest("[data-close-drop]")
         ) {
           drop.classList.remove("open");
-          triggers.forEach((t) => t.classList.remove("active"));
+          btn.classList.remove("active");
         }
       });
     }
   }
 
   function setupSearch() {
-    const toggleBtn = document.getElementById("searchToggleBtn");
-    const searchBar = document.getElementById("headerSearchBar");
     const input = document.getElementById("siteSearchInput");
     const res = document.getElementById("siteSearchResults");
-
-    if (toggleBtn && searchBar && input) {
-      toggleBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const open = searchBar.classList.toggle("open");
-        if (open) {
-          setTimeout(() => input.focus(), 40);
-        }
-      });
-    }
-
     if (!input || !res) return;
 
     function updateSearch(val) {
@@ -111,7 +95,7 @@
           <a href="${it.url}" class="search-row">
             <img src="${it.img}" alt="${it.name}" width="44" height="44">
             <div style="flex:1;min-width:0;">
-              <div style="font-size:13.5px;font-weight:600;color:var(--ink);">${it.name}</div>
+              <div style="font-size:14px;font-weight:600;color:var(--ink);">${it.name}</div>
               <div style="font-size:11.5px;color:var(--muted);font-family:var(--font-mono);">Артикул: ${it.sku}</div>
             </div>
             <strong style="font-size:14px;color:var(--ink);white-space:nowrap;">${fmt(it.price)}</strong>
@@ -125,85 +109,15 @@
     input.addEventListener("focus", () => updateSearch(input.value));
     input.addEventListener("input", () => updateSearch(input.value));
     document.addEventListener("click", (e) => {
-      if (!e.target.closest("#headerSearchBar") && !e.target.closest("#searchToggleBtn")) {
+      if (!e.target.closest(".header-search-inline")) {
         res.classList.remove("open");
       }
     });
   }
 
-  // ==================== 2. NATIVE HERO SLIDER ====================
-  function initHeroSlider() {
-    const viewport = document.getElementById("heroSlideViewport");
-    if (!viewport || !D.heroSlides || !D.heroSlides.length) return;
-
-    const imgEl = document.getElementById("heroSlideImg");
-    const titleEl = document.getElementById("heroSlideTitle");
-    const subEl = document.getElementById("heroSlideSub");
-    const ctaEl = document.getElementById("heroSlideCta");
-    const dotsWrap = document.getElementById("heroDotsWrap");
-    const prevBtn = document.getElementById("heroPrevBtn");
-    const nextBtn = document.getElementById("heroNextBtn");
-
-    let idx = 0;
-    let timer = null;
-
-    function renderDots() {
-      if (!dotsWrap) return;
-      dotsWrap.innerHTML = D.heroSlides
-        .map(
-          (_, i) =>
-            `<button type="button" class="hero-dot ${i === idx ? "active" : ""}" data-slide-dot="${i}" aria-label="Слайд ${i + 1}"></button>`
-        )
-        .join("");
-      dotsWrap.querySelectorAll("[data-slide-dot]").forEach((d) => {
-        d.addEventListener("click", () => {
-          goTo(parseInt(d.getAttribute("data-slide-dot"), 10));
-          resetTimer();
-        });
-      });
-    }
-
-    function goTo(nextIdx) {
-      idx = (nextIdx + D.heroSlides.length) % D.heroSlides.length;
-      const s = D.heroSlides[idx];
-      if (imgEl) {
-        imgEl.src = s.image;
-        imgEl.srcset = `${s.imageSm} 640w, ${s.image} 1280w`;
-        imgEl.alt = s.title;
-      }
-      if (titleEl) titleEl.textContent = s.title;
-      if (subEl) subEl.textContent = s.subtitle;
-      if (ctaEl) {
-        ctaEl.textContent = s.cta;
-        ctaEl.setAttribute("href", s.href);
-      }
-      renderDots();
-    }
-
-    function resetTimer() {
-      if (timer) clearInterval(timer);
-      timer = setInterval(() => goTo(idx + 1), 6500);
-    }
-
-    prevBtn?.addEventListener("click", () => {
-      goTo(idx - 1);
-      resetTimer();
-    });
-    nextBtn?.addEventListener("click", () => {
-      goTo(idx + 1);
-      resetTimer();
-    });
-
-    viewport.addEventListener("mouseenter", () => timer && clearInterval(timer));
-    viewport.addEventListener("mouseleave", resetTimer);
-
-    renderDots();
-    resetTimer();
-  }
-
-  // ==================== 3. HOMEPAGE SECTIONS ====================
+  // ==================== HOMEPAGE RENDERING (APPROVED ТЗ STRUCTURE) ====================
   function renderHomepage() {
-    // Flagship 3 Series
+    // 1. Flagship 3 Series
     const seriesWrap = document.getElementById("homeSeriesGrid");
     if (seriesWrap && D.flagshipSeries) {
       seriesWrap.innerHTML = D.flagshipSeries
@@ -221,7 +135,7 @@
               loading="lazy"
               decoding="async"
             >
-            <span class="series-vol-badge">${s.volumesText}</span>
+            <span class="series-vol-badge">Об'єми: ${s.volumesText}</span>
           </div>
           <div class="series-content">
             <span class="series-brand">${s.brand}</span>
@@ -244,90 +158,51 @@
       });
     }
 
-    // Native 10 Category Cards with Translucent Subcategory Pills
-    const catsWrap = document.getElementById("homeNativeCategoriesGrid");
-    if (catsWrap && D.nativeCategories) {
-      catsWrap.innerHTML = D.nativeCategories
+    // 2. 5 Clean Equipment Categories
+    const catsWrap = document.getElementById("homeCategoriesGrid");
+    if (catsWrap && D.categories) {
+      catsWrap.innerHTML = D.categories
         .map((c) => {
-          const pillsHtml = (c.pills || [])
-            .map(
-              (p) =>
-                `<a href="${c.href}" class="subcat-pill" ${c.isPreview ? `data-cat-preview="${c.id}"` : ""}>${p}</a>`
-            )
-            .join("");
-
+          const pills = c.seriesLinks.map((p) => `<span class="cat-mini-pill">${p}</span>`).join("");
           return `
-        <article class="native-cat-card ${c.span2 ? "span-2" : ""} ${c.compact ? "compact" : ""}">
-          <img src="${c.image}" alt="${c.name}" class="native-cat-bg" width="640" height="420" loading="lazy" decoding="async">
-          <div class="native-cat-shade"></div>
-          <div class="native-cat-top">
-            <h3 class="native-cat-title">
-              <a href="${c.href}" ${c.isPreview ? `data-cat-preview="${c.id}"` : ""}>${c.name}</a>
-            </h3>
-            <span class="native-cat-brand">${c.brand}</span>
+        <a href="${c.href}" class="cat-card" ${c.isPreviewCategory ? `data-cat-preview="${c.id}"` : ""}>
+          <img src="${c.image}" alt="${c.name}" width="400" height="260" loading="lazy" decoding="async">
+          <div class="cat-card-body">
+            <h3 class="cat-card-title">${c.name}</h3>
+            <p class="cat-card-desc">${c.summary}</p>
+            <div class="cat-pills-wrap">${pills}</div>
+            <span class="cat-card-cta">${c.isPreviewCategory ? "Прев'ю розділу →" : "Перейти →"}</span>
           </div>
-          <div class="native-cat-pills">${pillsHtml}</div>
-        </article>`;
+        </a>`;
         })
         .join("");
     }
 
-    // Manufacturers + Filter Tabs
+    // 3. 5 European Manufacturers
     const mfgWrap = document.getElementById("homeManufacturersGrid");
-    const tabsWrap = document.getElementById("mfgFilterTabs");
     if (mfgWrap && D.manufacturers) {
-      function drawMfg(filterId) {
-        const list = filterId === "all" ? D.manufacturers : D.manufacturers.filter((m) => m.id === filterId);
-        mfgWrap.innerHTML = list
-          .map(
-            (m) => `
-          <article class="mfg-card">
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-                <span class="mfg-logo">${m.name}</span>
-                <span style="font-size:12px;color:var(--green);font-weight:700;">${m.country}</span>
-              </div>
-              <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:8px;">${m.status}</div>
-              <p style="font-size:13.5px;color:var(--muted);line-height:1.48;">${m.desc}</p>
-            </div>
-            <div style="padding-top:12px;border-top:1px solid #ECEFE8;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
-              <span style="color:var(--muted);">${m.lines}</span>
-              <a href="${m.featuredHref || "#flagship-series"}" style="font-weight:700;color:var(--ink);text-decoration:underline;">Детальніше</a>
-            </div>
-          </article>`
-          )
-          .join("");
-      }
-
-      drawMfg("all");
-
-      if (tabsWrap) {
-        tabsWrap.querySelectorAll("[data-mfg-tab]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            tabsWrap.querySelectorAll("[data-mfg-tab]").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            drawMfg(btn.getAttribute("data-mfg-tab"));
-          });
-        });
-      }
-    }
-
-    // Native 8-cell White-Border Benefits Grid
-    const benWrap = document.getElementById("homeBenefitsGrid");
-    if (benWrap && D.benefits) {
-      benWrap.innerHTML = D.benefits
+      mfgWrap.innerHTML = D.manufacturers
         .map(
-          (b, i) => `
-        <article class="native-benefit-cell">
-          <span class="benefit-num">0${i + 1}</span>
-          <h3>${b.title}</h3>
-          <p>${b.desc}</p>
+          (m) => `
+        <article class="mfg-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <span class="mfg-logo">${m.name}</span>
+              <span style="font-size:12px;color:var(--green);font-weight:700;">${m.country}</span>
+            </div>
+            <div style="font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:8px;">${m.status}</div>
+            <p style="font-size:13.5px;color:var(--muted);line-height:1.48;">${m.desc}</p>
+          </div>
+          <div style="padding-top:12px;border-top:1px solid #ECEFE8;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+            <span style="color:var(--muted);">${m.lines}</span>
+            <a href="${m.featuredHref || "#flagship-series"}" style="font-weight:700;color:var(--ink);text-decoration:underline;">Серії →</a>
+          </div>
         </article>`
         )
         .join("");
     }
 
-    // Blog Grid
+    // 4. 3 Practical Engineering Blog Cards
     const blogWrap = document.getElementById("homeBlogGrid");
     if (blogWrap && D.blogPosts) {
       blogWrap.innerHTML = D.blogPosts
@@ -337,20 +212,17 @@
               p.links
                 .map(
                   (l) =>
-                    `<a href="${l.href}" data-preview-series="${l.previewSeries}" class="series-pill-cta" style="font-size:11.5px;">${l.label}</a>`
+                    `<a href="${l.href}" data-preview-series="${l.previewSeries}" class="series-pill-cta" style="font-size:12px;">${l.label}</a>`
                 )
                 .join("") +
               `</div>`
-            : `<a href="${p.modelHref}" class="series-pill-cta" style="align-self:flex-start;font-size:11.5px;">${p.modelLabel}</a>`;
+            : `<a href="${p.modelHref}" class="series-pill-cta" style="align-self:flex-start;font-size:12px;">${p.modelLabel}</a>`;
 
           return `
         <article class="blog-card">
           <div>
-            <div class="blog-meta">
-              <span class="blog-tag-pill">${p.tag}</span>
-              <span class="blog-date">${p.date}</span>
-            </div>
-            <h3 style="font-size:18px;font-weight:600;line-height:1.3;margin-bottom:10px;">${p.title}</h3>
+            <span class="blog-tag-pill">${p.tag}</span>
+            <h3 style="font-size:18.5px;font-weight:600;line-height:1.3;margin-bottom:10px;">${p.title}</h3>
             <p style="font-size:14px;color:var(--muted);">${p.excerpt}</p>
           </div>
           ${linksHtml}
@@ -365,30 +237,9 @@
         });
       });
     }
-
-    // Native Consultation Form on Homepage
-    const homeConsultForm = document.getElementById("homeNativeConsultForm");
-    const homeConsultOk = document.getElementById("homeNativeConsultSuccess");
-    if (homeConsultForm && homeConsultOk) {
-      homeConsultForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        homeConsultForm.style.display = "none";
-        homeConsultOk.style.display = "block";
-      });
-    }
-
-    // Collapsible SEO Block
-    const seoBtn = document.getElementById("seoToggleBtn");
-    const seoBox = document.getElementById("seoCollapsibleBox");
-    if (seoBtn && seoBox) {
-      seoBtn.addEventListener("click", () => {
-        const exp = seoBox.classList.toggle("expanded");
-        seoBtn.textContent = exp ? "Показати менше ↑" : "Показати більше ↓";
-      });
-    }
   }
 
-  // ==================== 4. PRODUCT PAGE (FERROLI TITANO TWIN) ====================
+  // ==================== PRODUCT PAGE (FERROLI TITANO TWIN) ====================
   function initProductPage() {
     const titleEl = document.getElementById("pdpTitle");
     if (!titleEl) return;
@@ -635,7 +486,7 @@
     }
   }
 
-  // ==================== 5. SERVICE PAGE FORM ====================
+  // ==================== SERVICE PAGE ====================
   function initServicePage() {
     const sf = document.getElementById("servicePageForm");
     const ok = document.getElementById("serviceFormSuccess");
@@ -648,7 +499,7 @@
     }
   }
 
-  // ==================== 6. CART & DIALOG MODALS ====================
+  // ==================== CART & DIALOG MODALS ====================
   function addItemToCart(item) {
     const found = cart.find((x) => x.sku === item.sku);
     if (found) found.qty += 1;
@@ -738,11 +589,11 @@
       <p style="font-size:14.5px;color:var(--ink);margin-bottom:10px;">${s.distinction}</p>
       <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">
         Доступні об'єми: <strong>${s.volumesText}</strong> · Роздрібна ціна з ПДВ: <strong>від ${fmt(s.priceFrom)}</strong>.<br>
-        Окрема сторінка серії запускається за єдиним фірмовим шаблоном (як на живому прикладі Ferroli Titano Twin).
+        Повноцінна окрема сторінка серії запускається за єдиним шаблоном товарної сторінки після погодження концепту.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <button type="button" class="btn-yellow" data-open-b2b-modal="Запит по серії ${s.name}">Запитати наявність / ОПТ</button>
-        <a href="./ferroli-titano-twin.html" class="btn-dark">Приклад сторінки (Ferroli) →</a>
+        <button type="button" class="btn-ghost" data-close-all="1">Закрити прев'ю</button>
       </div>
     `);
   }
@@ -782,7 +633,7 @@
           <div style="padding:16px 0;text-align:center;">
             <span class="kicker" style="color:var(--ok);">Підтверджено</span>
             <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:8px;">Дякуємо! Ваше звернення прийнято</h3>
-            <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">Спеціаліст ТМ «Богемія» зв'яжеться з вами найближчим часом.</p>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">Відповідальний менеджер ТМ «Богемія» зв'яжеться з вами найближчим часом.</p>
             <button type="button" class="btn-yellow" data-close-all="1">Закрити</button>
           </div>
         `;
@@ -803,13 +654,13 @@
     if (catPrev) {
       e.preventDefault();
       const cid = catPrev.getAttribute("data-cat-preview");
-      const cat = D.nativeCategories.find((x) => x.id === cid);
+      const cat = D.categories.find((x) => x.id === cid);
       if (cat) {
         openModal(`
-          <span class="kicker">Прев'ю категорії · ${cat.brand}</span>
+          <span class="kicker">Прев'ю сторінки категорії</span>
           <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:8px;">${cat.name}</h3>
-          <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Підкатегорії розділу: <strong>${(cat.pills || []).join(" · ")}</strong>.<br>Живий приклад нової товарної сторінки вже доступний для серії Ferroli Titano Twin:</p>
-          <a href="./ferroli-titano-twin.html" class="btn-yellow" style="width:100%;">Відкрити Ferroli Titano Twin →</a>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">У повному запуску цей розділ відкриває сторінку категорії з фільтрами за параметрами та швидким переходом до серій: <strong>${cat.seriesLinks.join(" · ")}</strong>.</p>
+          <a href="./ferroli-titano-twin.html" class="btn-yellow" style="width:100%;">Переглянути готову товарну сторінку (Ferroli Titano Twin) →</a>
         `);
       }
       return;
@@ -820,8 +671,8 @@
       const ctx = b2bBtn.getAttribute("data-open-b2b-modal");
       openModal(`
         <span class="kicker">Партнерський відділ B2B</span>
-        <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:8px;">Умови для монтажників та оптовий прайс</h3>
-        <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Залиште контакт для отримання партнерської знижки та монтажної документації ТМ «Богемія».</p>
+        <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:8px;">Умови співпраці та оптовий прайс</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Залиште контакт для отримання партнерського оптового прайсу та монтажної документації ТМ «Богемія».</p>
         <form data-lead-modal="b2b" style="display:flex;flex-direction:column;gap:10px;">
           <input type="hidden" value="${ctx}">
           <input type="text" required placeholder="Ваше ім'я та місто *" class="search-field rect" style="height:46px;">
@@ -836,15 +687,15 @@
       const mode = svcBtn.getAttribute("data-service-modal");
       if (mode === "delivery") {
         openModal(`
-          <span class="kicker">Оплата та доставка</span>
-          <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px;">Умови відвантаження й оплати</h3>
-          <p style="font-size:14px;color:var(--muted);margin-bottom:10px;"><strong>Склади відвантаження:</strong> Львів, Київ, Дніпро — швидка відправка Новою Поштою або безкоштовний самовивіз.</p>
+          <span class="kicker">Службова інформація</span>
+          <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px;">Доставка й оплата</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:10px;"><strong>Відвантаження:</strong> зі складів у м. Львів, м. Київ та м. Дніпро перевізником Нова Пошта або безкоштовним самовивозом.</p>
           <p style="font-size:14px;color:var(--muted);"><strong>Оплата:</strong> карткою онлайн (Apple Pay / Google Pay), Оплата частинами (Monobank, ПриватБанк, Абанк), безготівковий рахунок із ПДВ.</p>
         `);
       } else {
         openModal(`
-          <span class="kicker">Обмін та повернення</span>
-          <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px;">Повернення протягом 14 днів</h3>
+          <span class="kicker">Службова інформація</span>
+          <h3 style="font-size:22px;font-weight:700;color:var(--ink);margin-bottom:10px;">Повернення та обмін</h3>
           <p style="font-size:14px;color:var(--muted);">Повернення або обмін товару належної якості здійснюється протягом <strong>14 календарних днів</strong> згідно із Законом України «Про захист прав споживачів».</p>
         `);
       }
@@ -855,7 +706,7 @@
       openModal(`
         <span class="kicker">Технічна документація</span>
         <h3 style="font-size:21px;font-weight:700;color:var(--ink);margin-bottom:10px;">Паспорт та монтажна схема Ferroli Titano Twin</h3>
-        <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Офіційний PDF-паспорт серії українською мовою та шаблон розмітки кріплень.</p>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Офіційний PDF-паспорт серії українською мовою та шаблон розмітки кріплень у масштабі 1:1.</p>
         <button type="button" class="btn-yellow" data-close-all="1">Зрозуміло</button>
       `);
     }
@@ -867,7 +718,6 @@
 
   renderHeaderDropdown();
   setupSearch();
-  initHeroSlider();
   renderHomepage();
   initProductPage();
   initServicePage();

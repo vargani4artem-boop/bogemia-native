@@ -1,55 +1,4 @@
 window.BOGEMIA_DATA = {
-  heroSlides: [
-    {
-      title: "Стабільна гаряча вода щодня",
-      subtitle: "Європейські електричні та комбіновані бойлери Dražice і Ferroli зі складів у Львові, Києві та Дніпрі.",
-      cta: "Переглянути бойлери",
-      href: "#flagship-series",
-      image: "./assets/img/hero-showroom.webp",
-      imageSm: "./assets/img/hero-showroom-sm.webp"
-    },
-    {
-      title: "Ультраплоскі бойлери для ніші та шафи",
-      subtitle: "Серія Ferroli Titano Twin глибиною від 24,8 см із двома баками Blue Forever та керуванням по Wi-Fi.",
-      cta: "Переглянути Ferroli Titano Twin",
-      href: "./ferroli-titano-twin.html",
-      image: "./assets/img/ferroli-twin.webp",
-      imageSm: "./assets/img/ferroli-twin-sm.webp"
-    },
-    {
-      title: "Рішення інженерних систем з гарячою водою",
-      subtitle: "Чеські водонагрівачі Dražice із сухим керамічним ТЕНом у сталевій гільзі без контакту з водою.",
-      cta: "Переглянути серії Dražice",
-      href: "#flagship-series",
-      image: "./assets/img/drazice-one.webp",
-      imageSm: "./assets/img/drazice-one-sm.webp"
-    },
-    {
-      title: "Немає можливості опалювати газом?",
-      subtitle: "Піролізні та пелетні твердопаливні котли ATMOS (Чехія) і ATTACK (Словаччина) з ККД до 92%.",
-      cta: "Переглянути котли",
-      href: "#categories",
-      image: "./assets/img/atmos-boiler.webp",
-      imageSm: "./assets/img/atmos-boiler-sm.webp"
-    },
-    {
-      title: "Ефективніше використання тепла в системі",
-      subtitle: "Акумулюючі буферні баки Dražice 300–2000 л для економії палива до 35% та роботи за нічним тарифом.",
-      cta: "Переглянути баки",
-      href: "#categories",
-      image: "./assets/img/drazice-okce.webp",
-      imageSm: "./assets/img/drazice-okce-sm.webp"
-    },
-    {
-      title: "Офіційний сервіс та оригінальні ТЕНи",
-      subtitle: "Власна сервісна служба ТМ «Богемія» та постійний склад запчастин для обслуговування навіть через роки.",
-      cta: "Гарантія та сервіс",
-      href: "./service.html",
-      image: "./assets/img/hero-showroom.webp",
-      imageSm: "./assets/img/hero-showroom-sm.webp"
-    }
-  ],
-
   flagshipSeries: [
     {
       id: "ferroli-twin",
@@ -74,7 +23,7 @@ window.BOGEMIA_DATA = {
       imageSm: "./assets/img/drazice-one-sm.webp",
       url: "#preview-drazice-one",
       isPreviewSeries: true,
-      ctaLabel: "Прев'ю серії"
+      ctaLabel: "Сторінка серії (прев'ю)"
     },
     {
       id: "drazice-okce",
@@ -87,148 +36,54 @@ window.BOGEMIA_DATA = {
       imageSm: "./assets/img/drazice-okce-sm.webp",
       url: "#preview-drazice-okce",
       isPreviewSeries: true,
-      ctaLabel: "Прев'ю серії"
+      ctaLabel: "Сторінка серії (прев'ю)"
     }
   ],
 
-  // All 10 native bogemia.ua homepage category cards preserved & upgraded
-  nativeCategories: [
+  categories: [
     {
-      id: "boilery-drazice",
-      name: "Бойлери Drazice",
-      brand: "DRAŽICE",
-      span2: true,
-      image: "./assets/img/drazice-one.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: [
-        "Бойлери електричні",
-        "Бойлери комбіновані",
-        "Бойлери непрямого нагріву",
-        "Бойлери для теплових насосів",
-        "Бойлери для сонячних систем",
-        "Електричні ТЕНи",
-        "Запчастини"
-      ]
-    },
-    {
-      id: "boylery-ferroli",
-      name: "Бойлери Ferroli",
-      brand: "FERROLI",
-      span2: true,
-      image: "./assets/img/ferroli-twin.webp",
-      href: "./ferroli-titano-twin.html",
-      isPreview: false,
-      pills: [
-        "Серія Ferroli Titano Twin (30–100 л)",
-        "Бойлери електричні",
-        "Бойлери комбіновані"
-      ]
-    },
-    {
-      id: "kotly-atmos",
-      name: "Котли твердопаливні ATMOS",
-      brand: "ATMOS",
-      span2: true,
-      image: "./assets/img/atmos-boiler.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: [
-        "Піролізні котли",
-        "Комбіновані котли",
-        "Пелетні котли",
-        "Додаткове обладнання",
-        "Запчастини"
-      ]
-    },
-    {
-      id: "kotly-attack",
-      name: "Котли твердопаливні ATTACK",
-      brand: "ATTACK",
-      span2: false,
-      image: "./assets/img/atmos-boiler-sm.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: [
-        "Піролізні котли",
-        "Класичні котли",
-        "Комбіновані котли",
-        "Запчастини"
-      ]
-    },
-    {
-      id: "kotly-hazovi",
-      name: "Котли чавунні газові",
-      brand: "ATTACK",
-      span2: false,
-      image: "./assets/img/hero-showroom-sm.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: [
-        "Котли з електророзпалом",
-        "Котли з п'єзорозпалом",
-        "Додаткове обладнання"
-      ]
-    },
-    {
-      id: "kotly-ferroli-kond",
-      name: "Котли конденсаційні турбовані FERROLI",
-      brand: "FERROLI",
-      span2: true,
-      image: "./assets/img/hero-showroom.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: [
-        "Котли однофункційні з підключенням до бойлера",
-        "Котли двофункційні"
-      ]
-    },
-    {
-      id: "akum-baky",
-      name: "Акумулюючі баки",
-      brand: "DRAŽICE",
-      span2: true,
-      image: "./assets/img/drazice-okce.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: [
-        "Без внутрішнього резервуару",
-        "З внутрішнім резервуаром",
-        "Додаткове обладнання"
-      ]
-    },
-    {
-      id: "radiatory-ferroli",
-      name: "Радіатори алюмінієві FERROLI",
-      brand: "FERROLI",
-      span2: true,
-      compact: true,
+      id: "boilers-water",
+      name: "Бойлери та водонагрівачі",
+      summary: "Ультраплоскі моделі для ніш, бойлери з сухим керамічним ТЕНом, непрямого та комбінованого нагріву.",
+      seriesLinks: ["Ferroli Titano Twin", "Dražice OKHE ONE", "Dražice OKCE", "Dražice OKC NTR"],
       image: "./assets/img/ferroli-twin-sm.webp",
-      href: "#preview-cat",
-      isPreview: true,
-      pills: ["Ferroli Proteo HP 600"]
+      href: "#preview-cat-boilers",
+      isPreviewCategory: true
     },
     {
-      id: "electric-tens",
-      name: "Електричні ТЕНи",
-      brand: "DRAŽICE",
-      span2: false,
-      compact: true,
+      id: "solid-boilers",
+      name: "Твердопаливні та пелетні котли",
+      summary: "Піролізні дров'яні, автоматичні пелетні та чавунні котли з Чехії та Словаччини потужністю 15–100 кВт.",
+      seriesLinks: ["Atmos DC S", "Atmos D PX", "Attack DP Profi", "Attack FD"],
+      image: "./assets/img/atmos-boiler-sm.webp",
+      href: "#preview-cat-solid",
+      isPreviewCategory: true
+    },
+    {
+      id: "electric-gas",
+      name: "Електричні та газові котли",
+      summary: "Тихі чеські й італійські електрокотли з плавною модуляцією та чавунні газові системи.",
+      seriesLinks: ["Mora-Top Electra", "Ferroli LEB", "Attack EZ / EKO"],
       image: "./assets/img/drazice-one-sm.webp",
-      href: "./service.html#service-request",
-      isPreview: false,
-      pills: ["Сухі керамічні ТPK / R"]
+      href: "#preview-cat-elec",
+      isPreviewCategory: true
     },
     {
-      id: "zapchastyny",
-      name: "Запчастини для товарів",
-      brand: "СЕРВІС",
-      span2: false,
-      compact: true,
+      id: "buffer-tanks",
+      name: "Акумулюючі баки",
+      summary: "Буферні ємності Dražice 300–2000 л для економії палива до 35% та роботи за нічним тарифом.",
+      seriesLinks: ["Dražice NAD", "Dražice NADO", "Ізоляція Symbio"],
+      image: "./assets/img/atmos-boiler-sm.webp",
+      href: "#preview-cat-buffers",
+      isPreviewCategory: true
+    },
+    {
+      id: "parts",
+      name: "Комплектуючі та запчастини",
+      summary: "Оригінальні керамічні й фланцеві ТЕНи, магнієві аноди, групи безпеки, плати керування.",
+      seriesLinks: ["Сухі ТЕНи TPK", "Групи безпеки", "Оригінальні плати"],
       image: "./assets/img/drazice-okce-sm.webp",
-      href: "./service.html#service-request",
-      isPreview: false,
-      pills: ["Підбір за серійним номером"]
+      href: "./service.html#service-request"
     }
   ],
 
@@ -237,8 +92,8 @@ window.BOGEMIA_DATA = {
       id: "drazice",
       name: "Dražice",
       country: "Чехія",
-      status: "Офіційний імпортер з 1998 року",
-      desc: "«DRAŽICE» — найбільший у Чехії завод водонагрівачів та акумулюючих баків (з 1956 р.). Запатентована система сухого керамічного ТЕНа в сталевій гільзі.",
+      status: "Офіційний імпортер та сервісний партнер",
+      desc: "Завод №1 у Чехії з 1956 року. Запатентована система сухого керамічного ТЕНа в сталевій гільзі та емаль без нікелю.",
       lines: "OKCE · OKHE ONE · OKC NTR · NAD"
     },
     {
@@ -246,8 +101,8 @@ window.BOGEMIA_DATA = {
       name: "Ferroli",
       country: "Італія",
       status: "Прямий імпорт та сервісна підтримка",
-      desc: "Один зі світових лідерів опалювальної та водонагрівальної техніки з 1955 року. Ультраплоскі двобакові бойлери Titano Twin та котли.",
-      lines: "Titano Twin EWH · BlueHelix · LEB",
+      desc: "Італійський виробник кліматичної та опалювальної техніки з 1955 року. Ультраплоскі двобакові бойлери та котли.",
+      lines: "Titano Twin EWH · LEB · Tor",
       featuredHref: "./ferroli-titano-twin.html"
     },
     {
@@ -255,7 +110,7 @@ window.BOGEMIA_DATA = {
       name: "Atmos",
       country: "Чехія",
       status: "Офіційний постачальник котельного обладнання",
-      desc: "«ATMOS» — сімейна чеська фірма, заснована у 1935 році. Європейський еталон піролізних та пелетних твердопаливних котлів із ККД до 92%.",
+      desc: "Сімейний чеський завод піролізних та пелетних котлів із керамічною камерою згоряння та ККД до 92%.",
       lines: "DC S · DC GS · D PX"
     },
     {
@@ -263,79 +118,41 @@ window.BOGEMIA_DATA = {
       name: "Attack",
       country: "Словаччина",
       status: "Прямі заводські поставки",
-      desc: "Компанія «ATTACK s.r.o.» — провідний словацький виробник сталевих піролізних котлів (котлова сталь 6 мм) та чавунних газових систем.",
-      lines: "DP Profi · SLX · FD"
+      desc: "Словацький виробник сталевих піролізних котлів (котлова сталь 6 мм) та чавунних опалювальних систем.",
+      lines: "DP Standard · DP Profi · FD"
     },
     {
       id: "moratop",
       name: "Mora-Top",
       country: "Чехія",
       status: "Офіційний дистриб'ютор в Україні",
-      desc: "Чеська інженерна школа з 1825 року. Настінні малошумні електричні котли з плавною модуляцією потужності та ротацією ТЕНів.",
+      desc: "Чеська інженерна школа з 1825 року. Настінні малошумні електричні котли з інтелектуальною ротацією ТЕНів.",
       lines: "Electra Comfort · Electra Light"
-    }
-  ],
-
-  benefits: [
-    {
-      title: "Безкоштовна інженерна консультація",
-      desc: "Підберемо оптимальну модель за об'ємом, розмірами ніші та параметрами електромережі чи котельні."
-    },
-    {
-      title: "Зручні способи оплати",
-      desc: "Карткою онлайн (Apple Pay / Google Pay), Оплата частинами (Monobank, ПриватБанк, Абанк), безготівковий рахунок із ПДВ."
-    },
-    {
-      title: "Три склади: Львів, Київ, Дніпро",
-      desc: "Відвантаження по Україні у найкоротші терміни або безкоштовний самовивіз із регіональних складів."
-    },
-    {
-      title: "Чесна гарантія до 5 років",
-      desc: "Чітко фіксуємо строки гарантії окремо на внутрішній бак і на електричну частину в картці товару та паспорті."
-    },
-    {
-      title: "100% офіційне походження",
-      desc: "Увесь асортимент сертифікований та постачається напряму із заводів Чехії, Італії та Словаччини."
-    },
-    {
-      title: "Безкоштовне зберігання на складі",
-      desc: "Безкоштовно зберігаємо ваше придбане обладнання на нашому складі до 1 місяця під графік ремонту."
-    },
-    {
-      title: "Індивідуальні заводські замовлення",
-      desc: "Організуємо пряму поставку специфічних промислових позицій та буферних ємностей з асортименту заводу."
-    },
-    {
-      title: "Власний сервіс і запчастини",
-      desc: "Власний сервісний відділ «Богемії» приймає звернення та підбирає оригінальні ТЕНи, аноди й плати за моделлю."
     }
   ],
 
   blogPosts: [
     {
-      tag: "Бойлери FERROLI",
-      date: "14/11/2025",
-      title: "Як вибрати плоский бойлер у нішу санвузла: реальна глибина 24,8 см, кріплення та сервісний доступ",
-      excerpt: "Розбираємо монтажні відступи, різницю між номінальним літражем і виходом води 40 °C (V40) та вимоги до редуктора тиску.",
+      tag: "Вибір об'єму та монтаж",
+      title: "Як вибрати плоский бойлер у нішу санвузла: реальна глибина, кріплення та доступ для сервісу",
+      excerpt: "Розбираємо монтажні відступи, різницю між фактичним літражем і виходом теплої води V40 та вимоги до редуктора тиску.",
       modelLabel: "До моделі Ferroli Titano Twin →",
       modelHref: "./ferroli-titano-twin.html?sku=FT-TWIN-50"
     },
     {
-      tag: "Бойлери DRAŽICE",
-      date: "05/11/2025",
-      title: "Сухий керамічний ТЕН проти зануреного мідного: що відбувається всередині бака на жорсткій воді",
-      excerpt: "Чому сталева гільза Dražice усуває гальванічну корозію і дозволяє обслуговувати бойлер без зливу води з системи.",
+      tag: "Жорстка вода і ресурс",
+      title: "Сухий керамічний ТЕН проти зануреного мідного: що відбувається всередині бака через 3 роки",
+      excerpt: "Чому сталева гільза усуває гальванічну корозію і дозволяє обслуговувати водонагрівач без зливу води з системи.",
       links: [
         { label: "Dražice OKHE ONE →", href: "#preview-drazice-one", previewSeries: "Dražice OKHE ONE" },
         { label: "Dražice OKCE 50–200 →", href: "#preview-drazice-okce", previewSeries: "Dražice OKCE 50–200" }
       ]
     },
     {
-      tag: "Котли ATMOS та баки",
-      date: "28/10/2025",
-      title: "Оптимізація котельні: як акумулюючий бак Dražice економить до 35% палива твердопаливного котла",
-      excerpt: "Перевірена схема безпечної обв'язки піролізного котла з буферною ємністю та захистом зворотної лінії від конденсату.",
-      modelLabel: "Консультація інженера B2B →",
+      tag: "Інженерія котельні",
+      title: "Навіщо твердопаливному котлу акумулюючий бак і як він економить до 35% дров за сезон",
+      excerpt: "Практична схема безпечної обв'язки піролізного котла з буферною ємністю та захистом зворотної лінії.",
+      modelLabel: "Консультація інженера по котельнях →",
       modelHref: "#installers"
     }
   ],
@@ -363,7 +180,7 @@ window.BOGEMIA_DATA = {
         weightEmpty: "17,5 кг",
         weightFull: "47,5 кг",
         mounting: "Універсальний (вертикально або горизонтально)",
-        recommendedFor: "1 особа, студія, гостьовий санвузол або кабінет"
+        recommendedFor: "1 особа, студія, гостьовий санвузол або комерційний кабінет"
       },
       {
         sku: "FT-TWIN-50",
